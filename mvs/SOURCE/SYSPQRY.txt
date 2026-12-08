@@ -1,0 +1,4 @@
+/* REXX - Sysplex Interrogation Probe */
+SAY 'Current Sysplex Name : ' MVSVAR('SYSPLEX')
+SAY 'Active System Name   : ' MVSVAR('SYSNAME')
+SAY 'System Clone ID      : ' MVSVAR('SYSCLONE')

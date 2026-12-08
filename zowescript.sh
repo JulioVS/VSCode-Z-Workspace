@@ -1,9 +1,15 @@
 # IBM Z XPLORE FULL BACKUP
 # Zowe CLI commands to download files from z/OS
 
-# CLEANUP
-rm -r mvs
-rm -r uss
+# I deleted ALL my datasets from ZXP as a general cleanup!!!
+# So this script with no longer be able to perform a full backup
+
+# Run the "updates.sh" script to download the latest challenge 
+# updates instead!
+
+# CLEANUP   ->   Now commented as a safety measure!
+# rm -r mvs
+# rm -r uss
 
 # TSO/MVS LIBRARIES (PDS)
 zowe files download am "Z45864.ASM1"        -e ".asm"  --po  

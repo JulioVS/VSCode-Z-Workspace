@@ -1,0 +1,57 @@
+/* REXX3 */
+ADDRESS ISPEXEC
+"LIBDEF ISPPLIB DATASET ID('"SYSVAR('SYSUID')".PANELS')"
+
+STATUS = ""
+DORG = ""
+RECF = ""
+LREC = ""
+CRE  = ""
+VOL  = ""
+
+/* The Application Loop: Keep running until F3 is pressed */
+DO FOREVER
+  /* << BLANK 1: Command ISPF to display the panel DASHPNL >> */
+  "DISPLAY PANEL(DASHPNL)"
+
+  /* << BLANK 2: If Return Code is 8 (F3 pressed), exit loop >> */
+  IF RC = 8 THEN LEAVE
+
+  IF DSNAME = "" THEN DO
+    STATUS = "PLEASE ENTER A DATASET"
+    ITERATE
+  END
+
+  /* Run the reconnaissance function to extract system metadata */
+  ADDRESS TSO
+  /* << BLANK 3: Use List Data Set Information on the DSNAME >> */
+  ds_check = LISTDSI("'"DSNAME"'")
+
+  /* If the function returns 0, the dataset was found. */
+  IF ds_check = 0 THEN DO
+    STATUS = "DATASET FOUND"
+    /* << BLANK 4: Grab system variable for Data Set Org >> */
+    DORG = SYSDSORG
+    /* << BLANK 5: Grab system variable for Record Format >> */
+    RECF = SYSRECFM
+
+    LREC = SYSLRECL
+    CRE  = SYSCREATE
+    VOL  = SYSVOLUME
+  END
+  ELSE DO
+    STATUS = "NOT FOUND OR ERROR"
+    DORG = "N/A"
+    RECF = "N/A"
+    LREC = "N/A"
+    CRE  = "N/A"
+    VOL  = "N/A"
+  END
+
+  /* Switch back to ISPEXEC to refresh panel on the next loop */
+  ADDRESS ISPEXEC
+END
+
+/* Clean up and exit */
+"LIBDEF ISPPLIB"
+EXIT 0
