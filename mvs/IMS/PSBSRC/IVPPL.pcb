@@ -1,0 +1,20 @@
+***********************************************************************
+*                                                                     *
+*          NAME:  DFSIVP1                                             *
+*                                                                     *
+*   DESCRIPTION:  PSB FOR TRANCD IVTNO - NON-CONV HIDAM/OSAM          *
+*                                                                     *
+*   MODULE TYPE:  ASSEMBLER                                           *
+*                                                                     *
+*       CHANGES:  PROLOGUE ADDED AND MINOR CHANGES FOR 3.1            *
+*                                                                     *
+***********************************************************************
+*       CHANGES:                                                      *
+*  APAR...  ID  PREREQ.  DATE....  DESCRIPTION....................    *
+*  KB30134  HN           04/09/08  ADD PCB LABEL FOR AIB INTERFACE    *
+*---+----1----+----2----+----3----+----4----+----5----+----6----+----7*
+         PCB   TYPE=TP,MODIFY=YES,EXPRESS=YES
+PCB01    PCB   TYPE=DB,DBDNAME=IVPD2981,PROCOPT=LS,KEYLEN=10
+         SENSEG NAME=A1111111,PARENT=0
+         PSBGEN LANG=ASSEM,PSBNAME=IVPP298L
+         END

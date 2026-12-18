@@ -1,0 +1,21 @@
+1
+ Log for:  IMPORT DEFN SOURCE(CATALOG) NAME(IVPD2981,IVPD298I)
+ 
+  IMSplex . . . . . : PLEX1
+  Routing . . . . . : IVP1
+  Start Time. . . . : 2026.350 13:53:53.25
+  Stop Time . . . . : 2026.350 13:53:53.53
+  Return code . . . : 00000000
+  Reason code . . . : 00000000
+  Reason text . . . :
+  Command master. . : IVP1
+ 
+ 
+     Response for: IMPORT DEFN SOURCE(CATALOG) NAME(IVPD2981,IVPD298I)
+0    MbrName  Member     CC CATSHR DBDName  PSBName  COPY
+     ---------------------------------------------------------------------------
+     IVP1     IVP1        0 Y
+     IVP1     IVP1        0 Y      IVPD298I          Y
+     IVP1     IVP1        0 Y      IVPD2981          Y
+     IVP1     IVP1        0 Y               IVPP298G Y
+     IVP1     IVP1        0 Y               IVPP298L Y

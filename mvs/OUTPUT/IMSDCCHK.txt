@@ -1,0 +1,17 @@
+1
+ Log for:  QUERY  PGM  NAME(IVPP298G)        SHOW(TRAN)
+ 
+  IMSplex . . . . . : PLEX1
+  Routing . . . . . : IVP1
+  Start Time. . . . : 2026.351 12:37:10.09
+  Stop Time . . . . : 2026.351 12:37:10.09
+  Return code . . . : 00000000
+  Reason code . . . : 00000000
+  Reason text . . . :
+  Command master. . : IVP1
+ 
+ 
+     Response for: QUERY  PGM  NAME(IVPP298G)        SHOW(TRAN)
+0    PgmName  MbrName    CC LRgnType LTran
+     ---------------------------------------------------------------------------
+     IVPP298G IVP1        0 MPP      IVT298

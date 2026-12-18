@@ -1,0 +1,37 @@
+//IXGENPSB JOB ,CLASS=(I4Z),MSGLEVEL=(1,1),
+//           NOTIFY=&SYSUID,REGION=2M
+//*----------------------------------------
+//*                PSBGEN
+//*----------------------------------------
+//*
+//  EXPORT SYMLIST=(IMSCLASS)
+//  SET IMSCLASS='298'            <== SET TO YOUR IMS CLASS
+//*
+//*----------------------------------------
+//*
+//PSBGEN   PROC MBRSRC=,MBRLINK=,SOUT=*,RGN=2M
+//C        EXEC PGM=ASMA90,REGION=&RGN,PARM='OBJECT,NODECK'
+//SYSLIB   DD DSN=DFSF10.SDFSMAC,DISP=SHR
+//SYSLIN   DD UNIT=SYSDA,DISP=(,PASS),
+//           SPACE=(80,(100,100),RLSE),
+//           DCB=(BLKSIZE=80,RECFM=F,LRECL=80)
+//SYSPRINT DD SYSOUT=&SOUT,DCB=BLKSIZE=1089,
+//           SPACE=(121,(300,300),RLSE,,ROUND)
+//SYSUT1   DD UNIT=SYSDA,DISP=(,DELETE),
+//           SPACE=(CYL,(10,5))
+//SYSIN    DD DISP=SHR,DSN=&SYSUID..IMS.PSBSRC(&MBRSRC)
+//*
+//L        EXEC PGM=IEWL,PARM='XREF,LIST',COND=(0,LT,C),REGION=&RGN
+//SYSLIN   DD DISP=(OLD,DELETE),DSN=*.C.SYSLIN
+//SYSPRINT DD SYSOUT=&SOUT,DCB=BLKSIZE=1089,
+//             SPACE=(121,(90,90),RLSE)
+//SYSLMOD  DD DISP=SHR,DSN=&SYSUID..IMS.PSBLIB(&MBRLINK)
+//*
+//SYSUT1   DD UNIT=(SYSDA,SEP=(SYSLMOD,SYSLIN)),
+//             SPACE=(1024,(100,10),RLSE),DISP=(,DELETE)
+//       PEND
+//*----------------------------------------------------------
+//*
+//IVPPL   EXEC PSBGEN,MBRSRC=IVPPL,MBRLINK=IVPP&IMSCLASS.L <==
+//IVPPG   EXEC PSBGEN,MBRSRC=IVPPG,MBRLINK=IVPP&IMSCLASS.G <==
+//

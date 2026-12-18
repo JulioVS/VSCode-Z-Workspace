@@ -1,0 +1,19 @@
+**************************** INSTALL/IVP ******************************
+*                                                                     *
+*                   M O D U L E    P R O L O G U E                    *
+*                                                                     *
+***********************************************************************
+*                                                                     *
+*          NAME:  DFSIVD1I                                            *
+*                                                                     *
+*   DESCRIPTION:  HIDAM INDEX DBD                                     *
+*                                                                     *
+*---+----1----+----2----+----3----+----4----+----5----+----6----+----7*
+  DBD    NAME=IVPD298I,ACCESS=(INDEX,VSAM,PROT)
+  DATASET DD1=Z99298DI,DEVICE=3380,SIZE=2048
+  SEGM   NAME=A1,PARENT=0,BYTES=10
+  FIELD  NAME=(A1,SEQ,U),BYTES=010,START=00001,TYPE=C
+  LCHILD NAME=(A1111111,IVPD2981),INDEX=A1111111
+  DBDGEN
+  FINISH
+  END

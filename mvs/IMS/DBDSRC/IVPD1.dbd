@@ -1,0 +1,29 @@
+**************************** INSTALL/IVP ******************************
+*                                                                     *
+*                   M O D U L E    P R O L O G U E                    *
+*                                                                     *
+***********************************************************************
+*                                                                     *
+*          NAME:  DFSIVD1                                             *
+*                                                                     *
+*   DESCRIPTION:  HIDAM/OSAM DBD                                      *
+*                                                                     *
+*---+----1----+----2----+----3----+----4----+----5----+----6----+----7*
+*                                                                     *
+*  SEGMENT DESCRIPTION                                                *
+*
+*      BYTES  1-10  LAST NAME (CHARACTER) - KEY                       *
+*      BYTES  11-20 FIRST NAME (CHARACTER)                            *
+*      BYTES  21-30 INTERNAL PHONE NUMBER (NUMERIC)                   *
+*      BYTES  31-37 INTERNAL ZIP (CHARACTER)                          *
+*      BYTES  38-40 RESERVED                                          *
+*                                                                     *
+*---------------------------------------------------------------------*
+  DBD    NAME=IVPD2981,ACCESS=(HIDAM,OSAM)
+  DATASET DD1=Z99298D1,DEVICE=3380,SIZE=2048
+  SEGM   NAME=A1111111,PARENT=0,BYTES=40,RULES=(LLV,LAST),PTR=(TB,CTR)
+  FIELD  NAME=(A1111111,SEQ,U),BYTES=010,START=00001,TYPE=C
+  LCHILD NAME=(A1,IVPD298I),POINTER=INDX,RULES=LAST
+  DBDGEN
+  FINISH
+  END

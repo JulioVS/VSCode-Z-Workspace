@@ -1,0 +1,31 @@
+//IXGENACB JOB ,MSGLEVEL=(1,1),CLASS=(I4Z),
+//           REGION=0M,NOTIFY=&SYSUID
+//**
+//*----------------------------------------
+//**               ACBGEN
+//*----------------------------------------
+//*
+//  EXPORT SYMLIST=(IMSCLASS)
+//  SET IMSCLASS='298'              <== SET TO YOUR IMS CLASS
+//*
+//*----------------------------------------
+//*
+//ACBGEN   PROC SOUT=*,COMP=,RGN=2000K
+//G        EXEC PGM=DFSRRC00,PARM='UPB,&COMP',REGION=&RGN
+//*
+//IMSACB   DD DISP=SHR,DSN=&SYSUID..IMS.ACBLIB
+//DFSRESLB DD DISP=SHR,DSN=DFSF10.SDFSRESL
+//IMS      DD DISP=SHR,DSN=&SYSUID..IMS.PSBLIB
+//         DD DISP=SHR,DSN=DFSF10.PSBLIB
+//         DD DISP=SHR,DSN=&SYSUID..IMS.DBDLIB
+//         DD DISP=SHR,DSN=DFSF10.DBDLIB
+//SYSUT3   DD UNIT=SYSDA,SPACE=(80,(100,100))
+//SYSUT4   DD UNIT=SYSDA,SPACE=(256,(100,100)),DCB=KEYLEN=8
+//SYSPRINT DD SYSOUT=&SOUT
+//       PEND
+//*----------------------------
+//GENIT    EXEC PROC=ACBGEN,SOUT=*,COMP=
+//G.SYSIN  DD *,SYMBOLS=CNVTSYS
+  BUILD PSB=IVPP&IMSCLASS.L
+  BUILD PSB=IVPP&IMSCLASS.G
+//
